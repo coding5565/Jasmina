@@ -22,7 +22,7 @@ const rows = [
 
       <div class="date-hero">
         <h2 class="date">
-          Shanba, 11<sup>-avgust</sup>
+          Seshanba, 11<sup>-avgust</sup>
         </h2>
         <p class="time">soat <span>14:00</span> da</p>
       </div>
@@ -39,10 +39,6 @@ const rows = [
 
       <div class="dress">
         <span class="dc-label">👗 Dress code</span>
-        <span class="dc-dots">
-          <i class="dot blue"></i>
-          <i class="dot white"></i>
-        </span>
         <span class="dc-emoji">💙 🤍</span>
       </div>
     </div>
@@ -177,11 +173,7 @@ const rows = [
   font-size: 0.92rem;
   color: #45506a;
 }
-.dc-dots { display: inline-flex; gap: 4px; }
-.dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
-.dot.blue { background: #6f97c9; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-.dot.white { background: #fff; border: 1px solid #d3d8e0; }
-.dc-emoji { font-size: 0.95rem; }
+.dc-emoji { font-size: 1.05rem; }
 
 .teaset-wrap {
   position: absolute;
