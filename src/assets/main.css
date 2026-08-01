@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Regency / Bridgerton palette */
+  --ink: #2b2b2b;
+  --ink-soft: #4a4a4a;
+  --paper: #f5f1e8;
+  --paper-deep: #efe8d8;
+  --gold: #b89a5e;
+  --gold-deep: #9a7d43;
+  --sky-top: #cfe0ee;
+  --sky-bottom: #f4e9e6;
+  --wisteria: #9b7fc7;
+  --wisteria-pink: #e8a3b8;
+  --night-top: #1a2035;
+  --night-bottom: #2d3350;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #0d1020;
+  font-family: 'EB Garamond', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--ink);
+}
+
+#app {
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* App shell — a phone-shaped stage centered on larger screens */
+.stage {
+  position: relative;
+  height: 100dvh;
+  width: 100vw;
+  max-width: 460px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Shared: floating "next" pill button */
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--gold);
+  color: var(--gold-deep);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(120, 100, 60, 0.22);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  animation: floatPulse 2.8s ease-in-out infinite;
+}
+.nav-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(120, 100, 60, 0.32);
+  background: rgba(255, 255, 255, 0.92);
+}
+.nav-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+.nav-btn .arrow {
+  transition: transform 0.35s ease;
+}
+.nav-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Page transition */
+.page-enter-active {
+  transition: opacity 1s ease, transform 1s ease;
+}
+.page-leave-active {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  position: absolute;
+  inset: 0;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
